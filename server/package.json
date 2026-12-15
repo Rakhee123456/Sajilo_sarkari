@@ -1,1 +1,27 @@
-{"dependencies":{"bcryptjs":"^2.4.3","cors":"^2.8.5","dotenv":"^16.4.5","express":"^4.19.2","jsonwebtoken":"^9.0.2","mongoose":"^8.5.0"},"main":"src/index.js","name":"sajilo-sarkari-server","scripts":{"dev":"node --watch src/index.js","seed":"node src/seed.js","start":"node src/index.js"},"type":"commonjs","version":"1.0.0"}
+{
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "compression": "^1.8.2",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "express-rate-limit": "^8.7.6",
+    "helmet": "^9.0.0",
+    "jsonwebtoken": "^9.0.2",
+    "mongoose": "^9.13.5"
+  },
+  "main": "src/index.js",
+  "name": "sajilo-sarkari-server",
+  "scripts": {
+    "dev": "node --watch src/index.js",
+    "seed": "node src/seed.js",
+    "start": "node src/index.js",
+    "test": "node ../tests/content.test.js && node ../tests/ai.test.js && node ../tests/api.test.js"
+  },
+  "type": "commonjs",
+  "version": "1.0.0",
+  "description": "Sajilo Sarkari API + production web server",
+  "engines": {
+    "node": ">=20.19.0"
+  }
+}

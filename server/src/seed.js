@@ -1,40 +1,45 @@
 require("dotenv").config();
 const mongoose = require("mongoose");
 const bcrypt = require("bcryptjs");
-const { User, Service, Office, QueueReport } = require("./models");
-const demo = require("./demoData");
+const { User, Service, Office } = require("./models");
+const data = require("./data");
 
 async function seed() {
   if (!process.env.MONGO_URI) {
-    console.log("MONGO_URI missing. Copy .env.example to .env and add MongoDB Atlas URI first.");
+    console.log("MONGO_URI missing. Copy .env.example to .env and add your MongoDB URI first.");
     process.exit(1);
   }
   await mongoose.connect(process.env.MONGO_URI);
   console.log("MongoDB connected for seed");
 
-  await Promise.all([Service.deleteMany({}), Office.deleteMany({}), QueueReport.deleteMany({})]);
-  await Service.insertMany(demo.services);
-  await Office.insertMany(demo.offices);
-  await QueueReport.insertMany(demo.demoQueue.map((q) => ({
-    officeName: q.officeName, serviceSlug: q.serviceSlug, waitMinutes: q.waitMinutes,
-    crowd: q.crowd, note: q.note, reporterName: "Demo",
-    createdAt: new Date(Date.now() - q.minutesAgo * 60000)
-  })));
+  // Replace the service/office catalogue with the verified dataset.
+  // User-generated queue reports and reports are left untouched.
+  await Promise.all([Service.deleteMany({}), Office.deleteMany({})]);
+  await Service.insertMany(data.services);
+  await Office.insertMany(data.offices);
 
-  const users = [
-    { name: "Demo Admin", email: "admin@sajilosarkari.demo", password: "admin123", role: "admin" },
-    { name: "Demo User", email: "user@sajilosarkari.demo", password: "user123", role: "user" }
-  ];
-  for (const u of users) {
+  const adminEmail = (process.env.SEED_ADMIN_EMAIL || "").trim().toLowerCase();
+  const adminPassword = process.env.SEED_ADMIN_PASSWORD || "";
+  if (adminEmail && adminPassword) {
+    if (adminPassword.length < 8) {
+      console.error("SEED_ADMIN_PASSWORD must be at least 8 characters.");
+      process.exit(1);
+    }
     await User.findOneAndUpdate(
-      { email: u.email },
-      { name: u.name, role: u.role, passwordHash: await bcrypt.hash(u.password, 10) },
+      { email: adminEmail },
+      {
+        name: process.env.SEED_ADMIN_NAME || "Administrator",
+        role: "admin",
+        passwordHash: await bcrypt.hash(adminPassword, 12),
+      },
       { upsert: true }
     );
+    console.log("Admin user ready:", adminEmail);
+  } else {
+    console.log("No admin created. Set SEED_ADMIN_EMAIL and SEED_ADMIN_PASSWORD in server/.env, then rerun `npm run seed`.");
   }
-  console.log(`Seed complete: ${demo.services.length} services, ${demo.offices.length} offices, ${demo.demoQueue.length} queue reports`);
-  console.log("Demo admin: admin@sajilosarkari.demo / admin123");
-  console.log("Demo user:  user@sajilosarkari.demo / user123");
+
+  console.log(`Seed complete: ${data.services.length} services, ${data.offices.length} offices (verified ${data.LAST_VERIFIED})`);
   await mongoose.disconnect();
 }
 seed().catch((e) => { console.error(e); process.exit(1); });

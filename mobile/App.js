@@ -2,7 +2,7 @@ import React, { useEffect, useState } from "react";
 import { View, Text, ScrollView, TouchableOpacity, TextInput, StyleSheet, Linking, Alert } from "react-native";
 import { StatusBar } from "expo-status-bar";
 import AsyncStorage from "@react-native-async-storage/async-storage";
-import { services, offices, demoQueue } from "./src/demoData";
+import { services, offices } from "./src/data";
 import { API_URL } from "./src/config";
 
 const GREEN = "#0b4f3a", GOLD = "#e9a319", CREAM = "#fff8ea";
@@ -15,11 +15,11 @@ export default function App() {
   const [selected, setSelected] = useState(null);
   const [checked, setChecked] = useState({});
   const [district, setDistrict] = useState("All");
-  const [queue, setQueue] = useState(demoQueue.map((q, i) => ({ id: i, ...q })));
+  const [queue, setQueue] = useState([]);
   const [wait, setWait] = useState("");
   const [note, setNote] = useState("");
   const [officePick, setOfficePick] = useState(offices[2].name);
-  const [backend, setBackend] = useState("demo");
+  const [backend, setBackend] = useState("checking");
 
   const bg = dark ? "#101613" : CREAM;
   const card = dark ? "#1a221d" : "#ffffff";
@@ -27,7 +27,10 @@ export default function App() {
   const muted = dark ? "#a9b8ae" : "#5b6b63";
 
   useEffect(() => {
-    fetch(API_URL + "/health").then(r => r.json()).then(() => setBackend("online")).catch(() => setBackend("demo"));
+    fetch(API_URL + "/health").then(r => r.json()).then(() => setBackend("online")).catch(() => setBackend("offline"));
+    fetch(API_URL + "/queue").then(r => r.json()).then(list => {
+      if (Array.isArray(list)) setQueue(list.map(q => ({ id: q._id || q.id, ...q })));
+    }).catch(() => {});
     AsyncStorage.getItem("ss_checked").then(v => { if (v) setChecked(JSON.parse(v)); }).catch(() => {});
   }, []);
 
@@ -46,7 +49,7 @@ export default function App() {
     try {
       await fetch(API_URL + "/queue", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(item) });
       Alert.alert("Thank you", "Queue report sent to server.");
-    } catch { Alert.alert("Saved locally", "Server offline. Report saved in app demo list only."); }
+    } catch { Alert.alert("Saved locally", "Server offline. Report saved on this device only."); }
   }
 
   const Card = ({ children, onPress }) => (
@@ -69,7 +72,7 @@ export default function App() {
         <Btn label="← Back" onPress={() => setSelected(null)} />
         <Text style={[styles.h1, { color: ink }]}>{s.icon} {lang === "ne" ? s.titleNe : s.titleEn}</Text>
         <Text style={{ color: muted, fontSize: 16 }}>{lang === "ne" ? s.descNe : s.descEn}</Text>
-        <Text style={[styles.warn]}>⚠️ Demo data - verify fee and documents with official office. Last verified: {s.lastVerified}</Text>
+        <Text style={[styles.warn]}>⚠️ Verified from official sources. Fees and rules can change; confirm at the official office. Last verified: {s.lastVerified}</Text>
         <Text style={[styles.progress, { color: ink }]}>{Math.round(100 * done / total)}% ready ({done}/{total})</Text>
         <Text style={[styles.h2, { color: ink }]}>{lang === "ne" ? "चरणबद्ध" : "Step by step"}</Text>
         {s.steps.map((st, i) => {
@@ -92,7 +95,7 @@ export default function App() {
           );
         })}
         <Card>
-          <Text style={{ color: ink, fontSize: 17 }}>💰 {s.feeDemo}</Text>
+          <Text style={{ color: ink, fontSize: 17 }}>💰 {s.fee}</Text>
           <Text style={{ color: ink, marginTop: 8 }}>🏢 {s.counter}</Text>
           <Text style={{ color: ink, marginTop: 8 }}>🕙 {s.officeHours}</Text>
           <Text style={{ color: muted, marginTop: 8 }}>Common mistakes: {(s.commonMistakes || []).join(" · ")}</Text>
@@ -110,7 +113,7 @@ export default function App() {
         <View style={styles.logo}><Text style={{ fontSize: 24, fontWeight: "800", color: GREEN }}>स</Text></View>
         <View style={{ flex: 1 }}>
           <Text style={{ color: "#fff", fontSize: 21, fontWeight: "800" }}>Sajilo Sarkari</Text>
-          <Text style={{ color: "#ffd98a" }}>{backend === "online" ? "Server connected" : "Demo mode - server offline"}</Text>
+          <Text style={{ color: "#ffd98a" }}>{backend === "online" ? "Server connected" : backend === "checking" ? "Checking server..." : "Offline - showing bundled data"}</Text>
         </View>
         <TouchableOpacity style={styles.pill} onPress={() => setLang(lang === "en" ? "ne" : "en")}>
           <Text style={{ color: "#fff", fontWeight: "700" }}>{lang === "en" ? "नेपाली" : "English"}</Text>
@@ -141,11 +144,12 @@ export default function App() {
           {tab === "Queue" && (
             <View>
               <Text style={[styles.h1, { color: ink }]}>⏱️ Live Queue</Text>
+              {queue.length === 0 && <Text style={{ color: muted, marginBottom: 12 }}>No fresh queue reports yet. Be the first to report today's wait time.</Text>}
               {queue.map(q => (
                 <Card key={q.id}>
                   <Text style={{ color: ink, fontWeight: "800", fontSize: 17 }}>{q.officeName}</Text>
                   <Text style={{ color: GREEN, fontSize: 30, fontWeight: "800" }}>{q.waitMinutes} min wait</Text>
-                  <Text style={{ color: muted }}>{q.note} · {q.minutesAgo === 0 ? "just now" : q.minutesAgo + " min ago"}</Text>
+                  <Text style={{ color: muted }}>{q.note} · {q.createdAt ? Math.max(1, Math.round((Date.now() - new Date(q.createdAt)) / 60000)) + " min ago" : (q.minutesAgo === 0 ? "just now" : q.minutesAgo + " min ago")}</Text>
                 </Card>
               ))}
               <Text style={[styles.h2, { color: ink }]}>Report queue now</Text>
@@ -185,14 +189,13 @@ export default function App() {
             <View>
               <Text style={[styles.h1, { color: ink }]}>More</Text>
               <Card><Text style={{ color: ink, fontSize: 17 }}>🚫 No Dalal. Pay only official fee and always take receipt.</Text></Card>
-              <Btn gold label="Passport official site" onPress={() => Linking.openURL("https://www.dopm.gov.np")} />
-              <Btn label="Transport official site" onPress={() => Linking.openURL("https://www.dotm.gov.np")} />
+              <Btn gold label="Passport official site" onPress={() => Linking.openURL("https://nepalpassport.gov.np/")} />
+              <Btn label="Transport official site" onPress={() => Linking.openURL("https://dotm.gov.np/")} />
               <Btn label="Nepal Government portal" onPress={() => Linking.openURL("https://www.nepal.gov.np")} />
               <Card>
                 <Text style={{ color: ink, fontWeight: "800" }}>About / Disclaimer</Text>
-                <Text style={{ color: muted, marginTop: 6 }}>Sajilo Sarkari is a guide only, not a government office. All fees, documents, counters and hours in this demo must be verified with official sources before real use. Token booking is reminder only unless office gives API permission.</Text>
+                <Text style={{ color: muted, marginTop: 6 }}>Sajilo Sarkari is a guide only, not a government office. Information is compiled from official sources and checked on 2026-12-15; fees, documents, counters and hours can change, so verify with the official office before use. Token booking is reminder only unless the office gives API permission.</Text>
               </Card>
-              <Card><Text style={{ color: muted }}>Demo login (web): admin@sajilosarkari.demo / admin123 · user@sajilosarkari.demo / user123</Text></Card>
             </View>
           )}
         </ScrollView>

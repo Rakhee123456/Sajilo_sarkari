@@ -1,0 +1,17 @@
+{
+  "name": "Sajilo Sarkari",
+  "short_name": "Sajilo Sarkari",
+  "description": "Nepal government paperwork, clearly explained. Documents, fees, counters, live queues and verified checklists from official sources.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f4efe3",
+  "theme_color": "#0f3529",
+  "icons": [
+    {
+      "src": "/logo.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

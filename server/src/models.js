@@ -8,22 +8,24 @@ const userSchema = new mongoose.Schema({
 }, { timestamps: true });
 
 const stepSchema = new mongoose.Schema({ en: String, ne: String }, { _id: false });
-const docSchema = new mongoose.Schema({ nameEn: String, nameNe: String, type: String, note: String }, { _id: false });
+const docSchema = new mongoose.Schema({ nameEn: String, nameNe: String, type: String, note: String, noteNe: String }, { _id: false });
 
 const serviceSchema = new mongoose.Schema({
   slug: { type: String, required: true, unique: true },
   icon: String, category: String,
   titleEn: { type: String, required: true }, titleNe: String,
-  descEn: String, descNe: String, eligibility: String,
+  descEn: String, descNe: String, eligibility: String, eligibilityNe: String,
   steps: [stepSchema], documents: [docSchema],
-  feeDemo: String, officeHours: String, counter: String, estimatedTime: String,
-  commonMistakes: [String], officialSource: String, lastVerified: String,
-  isDemo: { type: Boolean, default: true }
+  fee: String, feeNe: String, officeHours: String, officeHoursNe: String,
+  counter: String, counterNe: String, estimatedTime: String, estimatedTimeNe: String,
+  commonMistakes: [String], commonMistakesNe: [String], officialSource: String, lastVerified: String
 }, { timestamps: true });
 
 const officeSchema = new mongoose.Schema({
-  name: { type: String, required: true }, district: String, address: String,
-  hours: String, services: [String], counterNote: String, phone: String
+  name: { type: String, required: true }, nameNe: String, district: String,
+  address: String, addressNe: String,
+  hours: String, hoursNe: String, services: [String], counterNote: String, counterNoteNe: String,
+  phone: String
 }, { timestamps: true });
 
 const queueReportSchema = new mongoose.Schema({

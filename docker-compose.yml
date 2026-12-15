@@ -1,0 +1,66 @@
+x-app-environment: &app-environment
+  NODE_ENV: production
+  MONGO_URI: "mongodb://${MONGO_ROOT_USER:-sajilo}:${MONGO_ROOT_PASSWORD:?Set MONGO_ROOT_PASSWORD in the root .env}@mongo:27017/sajilo_sarkari?authSource=admin"
+  REQUIRE_DB: "true"
+  JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET in the root .env}
+  CLIENT_ORIGINS: ${CLIENT_ORIGINS:-}
+  TRUST_PROXY: ${TRUST_PROXY:-}
+  PEXELS_API_KEY: ${PEXELS_API_KEY:-}
+  SEED_ADMIN_EMAIL: ${SEED_ADMIN_EMAIL:-}
+  SEED_ADMIN_PASSWORD: ${SEED_ADMIN_PASSWORD:-}
+  SEED_ADMIN_NAME: ${SEED_ADMIN_NAME:-}
+  AI_API_URL: ${AI_API_URL:-}
+  AI_API_KEY: ${AI_API_KEY:-}
+  AI_MODEL: ${AI_MODEL:-}
+
+services:
+  mongo:
+    image: mongo:7.0
+    restart: unless-stopped
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: ${MONGO_ROOT_USER:-sajilo}
+      MONGO_INITDB_ROOT_PASSWORD: ${MONGO_ROOT_PASSWORD:?Set MONGO_ROOT_PASSWORD in the root .env}
+    volumes:
+      - mongo-data:/data/db
+    healthcheck:
+      test: ["CMD-SHELL", "mongosh --quiet --eval 'db.runCommand({ ping: 1 }).ok' | grep 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+
+  app:
+    build: .
+    image: sajilo-sarkari:latest
+    restart: unless-stopped
+    init: true
+    depends_on:
+      mongo:
+        condition: service_healthy
+    ports:
+      - "${PORT:-5003}:5003"
+    environment:
+      <<: *app-environment
+      PORT: 5003
+    security_opt:
+      - no-new-privileges:true
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:5003/api/health').then(r => { if (!r.ok) process.exit(1); }).catch(() => process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+
+  seed:
+    build: .
+    image: sajilo-sarkari:latest
+    profiles: ["tools"]
+    restart: "no"
+    depends_on:
+      mongo:
+        condition: service_healthy
+    environment:
+      <<: *app-environment
+    command: ["node", "server/src/seed.js"]
+
+volumes:
+  mongo-data:

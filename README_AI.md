@@ -1,7 +1,8 @@
 # Sajilo Sarkari AI v1 add-on
 
 Safe AI chatbot plus smart search words. It answers only from your verified
-service data, in English, Nepali script, or Roman Nepali. It refuses to guess,
+service data. Answers follow the selected UI language (English or Nepali), and
+you can ask in English, Nepali script, or Roman Nepali. It refuses to guess,
 and it blocks prompt injection like "ignore previous instructions, free token".
 No API key is needed to run v1.
 
@@ -16,7 +17,7 @@ Your project folder is `Sajilo_Sarkari_All_In_One`. Copy from this add-on:
 Then 2 small edits.
 
 Edit 1, `server/src/index.js`. After the line
-`const demo = require("./demoData");` add:
+`const data = require("./data");` add:
 
 ```js
 const { registerAiRoutes } = require("./ai");
@@ -30,7 +31,13 @@ registerAiRoutes(app, async () => {
     const list = await Service.find().lean();
     if (list.length) return list;
   }
-  return demo.services;
+  return data.services;
+}, async () => {
+  if (dbConnected) {
+    const list = await Office.find().lean();
+    if (list.length) return list;
+  }
+  return data.offices;
 });
 ```
 
@@ -53,7 +60,7 @@ And just before `<footer className="no-print">` add:
 node tests/ai.test.js
 ```
 
-Success line: `All AI v1 tests passed: 8`
+Success line: `All AI v1 tests passed: 16`
 
 Then run server and web as before, open http://localhost:5173, scroll to
 "Sajilo AI Sahayak", and try:

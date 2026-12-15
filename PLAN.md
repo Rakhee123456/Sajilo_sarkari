@@ -1,4 +1,4 @@
-# Sajilo Sarkari — Product Plan
+# Sajilo Sarkari: Product Plan
 
 ## Problem
 Getting citizenship, passport, license renewal, land registration (malpot) or
@@ -18,24 +18,24 @@ who cannot read well.
 
 ## Phases
 
-### Phase 1 — MVP (this package)
+### Phase 1: MVP (this package)
 8 services, Kathmandu Valley offices, checklist + documents + fee warning +
 counter + print + voice (web), live queue reports, offices filter, token
 reminder + official links, anti-dalal report, admin dashboard, web + mobile.
 
-### Phase 2 — Trust and coverage
+### Phase 2: Trust and coverage
 - Verify every service against official source, publish verification date
 - Add districts one by one (start where users request most)
 - Queue confidence improvement: photo proof optional, rate limit, abuse filter
 - SMS / notification reminder for appointment date
 - Offline checklist in mobile app
 
-### Phase 3 — Partnerships
+### Phase 3: Partnerships
 - Approach ward offices / municipalities for verified data
 - Real token booking only with written office permission / API
 - Help desk partnerships (cyber cafe, ward office notice board QR code)
 
-### Phase 4 — Scale
+### Phase 4: Scale
 - More services: marriage registration, company registration, driving trial,
   national ID, social security, scholarship forms
 - Analytics: which service confuses people most, which office queue is worst
