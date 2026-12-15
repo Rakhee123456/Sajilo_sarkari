@@ -6,6 +6,7 @@ const bcrypt = require("bcryptjs");
 const jwt = require("jsonwebtoken");
 const { User, Service, Office, QueueReport, SavedChecklist, TokenReminder, Report } = require("./models");
 const demo = require("./demoData");
+const { registerAiRoutes } = require("./ai");
 
 const app = express();
 const PORT = process.env.PORT || 5003;
@@ -220,6 +221,14 @@ app.get("/api/admin/reports", auth, adminOnly, wrap(async (req, res) => {
   if (!dbConnected) return res.json([]);
   res.json(await Report.find().sort({ createdAt: -1 }));
 }));
+
+registerAiRoutes(app, async () => {
+  if (dbConnected) {
+    const list = await Service.find().lean();
+    if (list.length) return list;
+  }
+  return demo.services;
+});
 
 app.use("/api", (req, res) => res.status(404).json({ message: "API route not found" }));
 app.use((err, req, res, next) => res.status(500).json({ message: err.message || "Server error" }));

@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { services as demoServices, offices as demoOffices, demoQueue } from "./demoData.js";
 import { api } from "./api.js";
+import AiChat from "./AiChat.jsx";
 
 const T = {
   en: { tagline: "Government paperwork, step by step. No dalal needed.", search: "Search: passport, citizenship, license...", services: "Services", queue: "Live Queue", offices: "Offices", token: "Token / Reminder", report: "Report Dalal", admin: "Admin", login: "Login", logout: "Logout", listen: "🔊 Listen", print: "🖨️ Print checklist", save: "💾 Save checklist", steps: "Step by step", docs: "Documents needed", fee: "Official fee", counter: "Where to go first", mistakes: "Common mistakes", verified: "Last verified", source: "Official source", demoWarn: "DEMO DATA: fees and documents must be verified with official office before real use.", wait: "wait", reportQueue: "Report queue now", allDistricts: "All districts" },
@@ -408,6 +409,7 @@ export default function App() {
         </main>
       )}
 
+      <AiChat />
       <footer className="no-print">
         <b>Sajilo Sarkari</b> - guide only, not a government office. Final rule and fee is from official office.
         Made for Nepal citizens. 🇳🇵
