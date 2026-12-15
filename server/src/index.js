@@ -232,6 +232,7 @@ function servicePayload(body, { partial = false } = {}) {
     out.estimatedTime = V.text(b.estimatedTime, { field: "Estimated time", max: 120 });
     out.estimatedTimeNe = V.text(b.estimatedTimeNe, { field: "Estimated time (Nepali)", max: 120 });
     out.officialSource = V.url(b.officialSource, { field: "Official source", max: 300 }) || "https://www.nepal.gov.np";
+    out.onlinePortal = V.url(b.onlinePortal, { field: "Online portal", max: 300 });
     out.lastVerified = V.text(b.lastVerified, { field: "Last verified", max: 60 }) || new Date().toISOString().slice(0, 10);
     out.steps = parseSteps(b.steps) || [{ en: "Visit office with documents", ne: "कागजातसहित कार्यालय जानुहोस्" }];
     out.documents = parseDocuments(b.documents) || [];
@@ -255,6 +256,7 @@ function servicePayload(body, { partial = false } = {}) {
   if (has("estimatedTime")) out.estimatedTime = V.text(b.estimatedTime, { field: "Estimated time", max: 120 });
   if (has("estimatedTimeNe")) out.estimatedTimeNe = V.text(b.estimatedTimeNe, { field: "Estimated time (Nepali)", max: 120 });
   if (has("officialSource")) out.officialSource = V.url(b.officialSource, { field: "Official source", max: 300 });
+  if (has("onlinePortal")) out.onlinePortal = V.url(b.onlinePortal, { field: "Online portal", max: 300 });
   if (has("lastVerified")) out.lastVerified = V.text(b.lastVerified, { field: "Last verified", max: 60 });
   if (has("steps")) out.steps = parseSteps(b.steps);
   if (has("documents")) out.documents = parseDocuments(b.documents);

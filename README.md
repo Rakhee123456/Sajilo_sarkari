@@ -49,9 +49,9 @@ office details.
 | Driving licence | [DoTM EDLVRS notice](https://dotm.gov.np/content/106/driver-s-license/) |
 | Land registration | [Department of Land Management and Archive](https://dolma.gov.np/) · [Lalitpur Ward 3 citizen charter](https://lmcityward3.com/nagarik-badapatra-part-1) |
 | Ward recommendation | [Lalitpur Ward 3 citizen charter](https://lmcityward3.com/nagarik-badapatra-part-1) |
-| PAN | [Inland Revenue Department FAQ](https://ird.gov.np/faq/) |
+| PAN | [Inland Revenue Department FAQ](https://ird.gov.np/faq/) · [IRD taxpayer portal](https://taxpayerportalb.ird.gov.np/) |
 | Birth registration | [Dept. of National ID & Civil Registration FAQ](https://donidcr.gov.np/pages/about-frequently-asked-questions--registration-5/) |
-| Voter registration | [Election Commission FAQ](https://election.gov.np/np/page/faqs-on-voter-registration) |
+| Voter registration | [Election Commission FAQ](https://election.gov.np/np/page/faqs-on-voter-registration) · [Voter pre-registration portal](https://applyvr.election.gov.np/) |
 
 Scope notes: driving-licence renewal fees in the app are the Bagmati Province
 FY 2083/84 schedule and differ by province. Land-registration percentages vary
@@ -202,7 +202,7 @@ Tests:
 
 ```bash
 cd server
-npm test        # content + AI grounded-answer + live API smoke tests
+npm test        # data integrity + content + AI grounded-answer + live API smoke tests
 ```
 
 Production hardening included: Helmet security headers + Content Security
@@ -241,7 +241,7 @@ Check the stack with `docker compose ps` and
 
 The image runs as a non-root Node user, builds the web client in a separate
 stage, and uses fail-fast database mode (`REQUIRE_DB=true`) in production.
-GitHub Actions CI runs the content, AI and API tests on every push and pull
+GitHub Actions CI runs the data integrity, content, AI and API tests on every push and pull
 request.
 
 ## 3) Run MOBILE APP (terminal 3)

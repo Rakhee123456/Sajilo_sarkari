@@ -612,7 +612,8 @@ const services = [
       "कार्यालयको नक्सा वा भाडा सम्झौता बिना व्यवसाय PAN।",
       "मध्यस्थकर्तालाई पैसा दिनु। PAN दर्ता निःशुल्क हो।",
       "अनलाइन आवेदन नम्बर सुरक्षित नराख्नु।"
-    ]
+    ],
+    "onlinePortal": "https://taxpayerportalb.ird.gov.np/"
   },
   {
     "slug": "birth-registration",
@@ -719,8 +720,8 @@ const services = [
     "eligibility": "Nepali citizen aged 18 or older.",
     "steps": [
       {
-        "en": "Visit the District Election Office or the voter-registration place designated by the Election Commission.",
-        "ne": "जिल्ला निर्वाचन कार्यालय वा निर्वाचन आयोगले तोकेको मतदाता नामावली दर्तास्थलमा जानुहोस्।"
+        "en": "Pre-register or update your details online at applyvr.election.gov.np, or visit the District Election Office or the place designated by the Election Commission.",
+        "ne": "applyvr.election.gov.np बाट अनलाइन पूर्व-दर्ता वा विवरण अद्यावधिक गर्न सकिन्छ, वा जिल्ला निर्वाचन कार्यालय वा निर्वाचन आयोगले तोकेको स्थानमा जानुहोस्।"
       },
       {
         "en": "Take your original Nepali citizenship certificate.",
@@ -789,7 +790,8 @@ const services = [
       "सक्कल नागरिकता प्रमाणपत्र नल्याएको।",
       "तोकिएको मतदाता दर्ता कार्यक्रम छुटाउनु।",
       "हालको मतदाता नामावली वा निर्वाचन आयोगको सूचना नजाँच्नु।"
-    ]
+    ],
+    "onlinePortal": "https://applyvr.election.gov.np/"
   }
 ];
 

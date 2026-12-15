@@ -18,7 +18,8 @@ const serviceSchema = new mongoose.Schema({
   steps: [stepSchema], documents: [docSchema],
   fee: String, feeNe: String, officeHours: String, officeHoursNe: String,
   counter: String, counterNe: String, estimatedTime: String, estimatedTimeNe: String,
-  commonMistakes: [String], commonMistakesNe: [String], officialSource: String, lastVerified: String
+  commonMistakes: [String], commonMistakesNe: [String], officialSource: String,
+  onlinePortal: String, lastVerified: String
 }, { timestamps: true });
 
 const officeSchema = new mongoose.Schema({

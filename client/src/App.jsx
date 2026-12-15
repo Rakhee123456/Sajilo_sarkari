@@ -14,7 +14,7 @@ const T = {
     officesSub: "Find the right office, hours, counter and directions, then open the map in one tap.",
     tokenKicker: "Reminder",
     listen: "Listen", print: "Print checklist", save: "Save checklist", stopVoice: "Stop voice",
-    back: "Back to services", whoCanApply: "Who can apply", verified: "Last verified", source: "Official source",
+    back: "Back to services", whoCanApply: "Who can apply", verified: "Last verified", source: "Official source", onlinePortal: "Online portal",
     timeLabel: "Estimated time",
     ready: "ready", officesFor: "Offices for this service",
     steps: "Step by step", docs: "Documents needed", fee: "Official fee", counter: "Where to go first",
@@ -76,7 +76,7 @@ const T = {
     officesSub: "सही कार्यालय, समय, काउन्टर र बाटो पत्ता लगाउनुहोस्, त्यसपछि एक ट्यापमा नक्सा खोल्नुहोस्।",
     tokenKicker: "सम्झना",
     listen: "सुन्नुहोस्", print: "चेकलिस्ट प्रिन्ट", save: "चेकलिस्ट बचत", stopVoice: "आवाज रोक्नुहोस्",
-    back: "सेवाहरूमा फर्कनुहोस्", whoCanApply: "को आवेदन गर्न सक्छ", verified: "अन्तिम जाँच", source: "आधिकारिक स्रोत",
+    back: "सेवाहरूमा फर्कनुहोस्", whoCanApply: "को आवेदन गर्न सक्छ", verified: "अन्तिम जाँच", source: "आधिकारिक स्रोत", onlinePortal: "अनलाइन पोर्टल",
     timeLabel: "अनुमानित समय",
     ready: "तयार", officesFor: "यो सेवाका कार्यालयहरू",
     steps: "चरणबद्ध", docs: "चाहिने कागजात", fee: "आधिकारिक शुल्क", counter: "पहिले कहाँ जाने",
@@ -668,6 +668,7 @@ export default function App() {
               <button className="btn ghost" onClick={() => window.speechSynthesis?.cancel()}>{t.stopVoice}</button>
               <button className="btn ghost" onClick={() => window.print()}>{t.print}</button>
               <button className="btn gold-btn" onClick={saveChecklist}>{t.save}</button>
+              {selected.onlinePortal && <a className="btn ghost" href={selected.onlinePortal} target="_blank" rel="noreferrer">{t.onlinePortal} ↗</a>}
             </div>
             <div className="progress-wrap">
               <div className="progress" role="progressbar" aria-valuenow={progress} aria-valuemin="0" aria-valuemax="100">
