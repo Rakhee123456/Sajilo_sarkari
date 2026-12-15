@@ -33,5 +33,5 @@ jobs:
       - name: Build web client
         run: npm run build --prefix client
 
-      - name: Run content, AI and API tests
+      - name: Run data, content, AI and API tests
         run: npm test --prefix server
